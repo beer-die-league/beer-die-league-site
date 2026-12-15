@@ -4,7 +4,7 @@ import { rewriteHref } from '../src/links.ts';
 import { renderDoc } from '../src/markdown.ts';
 
 const context = {
-  appRepo: 'https://github.com/cypherbean-io/beer-die-league',
+  appRepo: 'https://github.com/beer-die-league/beer-die-league',
   sha: '0123456789abcdef0123456789abcdef01234567',
 };
 const blob = `${context.appRepo}/blob/${context.sha}`;

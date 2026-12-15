@@ -4,7 +4,7 @@ Status: implemented 2026-12-11 (3f77e14)
 
 ## 1. Problem
 
-The Beer Die League app (public repo `cypherbean-io/beer-die-league`, MIT, checked out
+The Beer Die League app (public repo `beer-die-league/beer-die-league`, MIT, checked out
 locally as `../beer-die-league`) has no public front door.
 
 - **Players and commissioners of the hosted league** have only the bare app origin and
@@ -125,7 +125,7 @@ export default {
   siteOrigin: 'https://example.com',
   // null hides the Sign in CTA and the "Play in …" card
   hostedLeague: { name: 'Example League', appOrigin: 'https://app.example.com' },
-  appRepo: 'https://github.com/cypherbean-io/beer-die-league',
+  appRepo: 'https://github.com/beer-die-league/beer-die-league',
 };
 ```
 

@@ -6,5 +6,5 @@ export default {
   siteOrigin: 'https://example.com',
   // null hides the Sign in CTA and the "Play in …" card
   hostedLeague: { name: 'Example League', appOrigin: 'https://app.example.com' },
-  appRepo: 'https://github.com/cypherbean-io/beer-die-league',
+  appRepo: 'https://github.com/beer-die-league/beer-die-league',
 } satisfies SiteConfig;
