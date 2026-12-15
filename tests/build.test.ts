@@ -36,7 +36,7 @@ async function readTree(dir: string): Promise<Map<string, Buffer>> {
 const raw = {
   siteOrigin: 'https://example.com',
   hostedLeague: { name: 'Example League', appOrigin: 'https://app.example.com' },
-  appRepo: 'https://github.com/cypherbean-io/beer-die-league',
+  appRepo: 'https://github.com/beer-die-league/beer-die-league',
 };
 
 const SHA = '0123456789abcdef0123456789abcdef01234567';

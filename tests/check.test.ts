@@ -359,7 +359,7 @@ describe('5. same-origin resources', () => {
 });
 
 describe('6. vendor/ against its lock', () => {
-  const appRepo = 'https://github.com/cypherbean-io/beer-die-league';
+  const appRepo = 'https://github.com/beer-die-league/beer-die-league';
   const contents: Record<string, string> = {
     'docs/install.md': '# Install guide\n',
     'fonts/OFL.txt': 'SIL Open Font License\n',

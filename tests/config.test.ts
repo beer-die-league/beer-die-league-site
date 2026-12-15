@@ -5,7 +5,7 @@ import { ConfigError, loadConfig, validateConfig, type OriginOverrides } from '.
 const valid = {
   siteOrigin: 'https://example.com',
   hostedLeague: { name: 'Example League', appOrigin: 'https://app.example.com' },
-  appRepo: 'https://github.com/cypherbean-io/beer-die-league',
+  appRepo: 'https://github.com/beer-die-league/beer-die-league',
 };
 
 /** The valid config with some of the hosted league's fields replaced. */
@@ -107,10 +107,10 @@ describe('validateConfig', () => {
   });
 
   for (const appRepo of [
-    'https://gitlab.com/cypherbean-io/beer-die-league',
-    'http://github.com/cypherbean-io/beer-die-league',
-    'https://github.com/cypherbean-io',
-    'https://github.com/cypherbean-io/beer-die-league/tree/main',
+    'https://gitlab.com/beer-die-league/beer-die-league',
+    'http://github.com/beer-die-league/beer-die-league',
+    'https://github.com/beer-die-league',
+    'https://github.com/beer-die-league/beer-die-league/tree/main',
   ]) {
     test(`rejects the appRepo ${appRepo}`, () => {
       assertRejected({ ...valid, appRepo }, 'appRepo');

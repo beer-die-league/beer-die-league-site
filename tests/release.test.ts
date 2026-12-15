@@ -36,7 +36,7 @@ const TAG = 'abcdef012345';
 const VALID = {
   siteOrigin: 'https://example.com',
   hostedLeague: { name: 'Example League', appOrigin: 'https://app.example.com' },
-  appRepo: 'https://github.com/cypherbean-io/beer-die-league',
+  appRepo: 'https://github.com/beer-die-league/beer-die-league',
 };
 
 describe('--host', () => {

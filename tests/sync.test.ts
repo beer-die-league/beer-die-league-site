@@ -32,7 +32,7 @@ async function readTree(dir: string): Promise<Map<string, Buffer>> {
   return files;
 }
 
-const APP_REPO = 'https://github.com/cypherbean-io/beer-die-league';
+const APP_REPO = 'https://github.com/beer-die-league/beer-die-league';
 const COMMIT_DATE = '2001-02-03T04:05:06-07:00';
 
 /** The fixture repo's git, isolated from the developer's own git config. */
@@ -224,9 +224,9 @@ describe('a sync that succeeds', () => {
   test('accepts a checkout whose origin is appRepo in its SSH or https form', async () => {
     const { checkout, sha } = await appRepo();
     for (const origin of [
-      'git@github.com:cypherbean-io/beer-die-league.git',
-      'ssh://git@github.com/cypherbean-io/beer-die-league',
-      'https://github.com/Cypherbean-IO/beer-die-league/',
+      'git@github.com:beer-die-league/beer-die-league.git',
+      'ssh://git@github.com/beer-die-league/beer-die-league',
+      'https://github.com/Beer-Die-League/beer-die-league/',
     ]) {
       await git(checkout, 'config', 'remote.origin.url', origin);
       await sync({ sha, checkout, vendorDir: await vendorDir(), appRepo: APP_REPO });
