@@ -3,10 +3,10 @@
 //   npm run release -- --host <ssh-alias> [--rollback <sha12>]
 //
 // A release runs only from a clean main that matches origin/main, with no origin override, and
-// only once `npm run verify` passes. It builds the image from that commit's own tree (git
-// archive, never the working tree), tags it with the commit's first 12 hex digits, streams it to
-// the host over SSH, writes the host's compose.yaml with that literal tag, starts it, checks the
-// live site, and prunes all but the 3 newest images. A rollback rewrites compose.yaml with an
+// only once `npm run verify` passes. It builds the image for linux/amd64 from that commit's own
+// tree (git archive, never the working tree), tags it with the commit's first 12 hex digits,
+// streams it to the host over SSH, writes the host's compose.yaml with that literal tag, starts
+// it, checks the live site, and prunes all but the 3 newest images. A rollback rewrites compose.yaml with an
 // older tag already on the host, starts it, and checks the site. Every command runs through spawn
 // with an argument array, and every remote command is a constant, or a constant and validated hex.
 // See docs/deploy.md for the host's one-time setup.
@@ -29,6 +29,11 @@ export class ReleaseError extends Error {
 
 /** The image's repository, locally and on the host. */
 export const IMAGE = 'beer-die-league-site';
+/**
+ * The host's platform. Lightsail runs x86_64, and releases are often built on Apple Silicon,
+ * whose native arm64 image the host can't run, so every build names the platform.
+ */
+export const PLATFORM = 'linux/amd64';
 /** How many release images stay on the host, the one just released among them. */
 const KEEP_IMAGES = 3;
 /** A release tag: the first 12 hex digits of the site commit the image was built from. */
@@ -92,6 +97,11 @@ export const remote = {
 
 function image(tag: string): string {
   return `${IMAGE}:${parseTag(tag, 'tag')}`;
+}
+
+/** Builds the release image for the host's platform from a tar of the tree on stdin. */
+export function buildCommand(tag: string): [string, ...string[]] {
+  return ['docker', 'build', '--platform', PLATFORM, '--target', 'site', '--tag', image(tag), '-'];
 }
 
 export function parseHost(value: string | undefined): string {
@@ -414,10 +424,7 @@ async function main(): Promise<void> {
   }
 
   step(`building ${IMAGE}:${tag} from ${sha}`);
-  await pipe(
-    ['git', '-C', ROOT, 'archive', '--format=tar', sha],
-    ['docker', 'build', '--target', 'site', '--tag', `${IMAGE}:${tag}`, '-'],
-  );
+  await pipe(['git', '-C', ROOT, 'archive', '--format=tar', sha], buildCommand(tag));
   step(`copying it to ${host}`);
   await pipe(['docker', 'save', `${IMAGE}:${tag}`], sshArgs(host, remote.load));
   await deploy(host, template, tag, config.siteOrigin);

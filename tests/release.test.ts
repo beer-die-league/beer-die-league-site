@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { promisify } from 'node:util';
 import {
+  buildCommand,
   checkPreconditions,
   checkSmoke,
   parseHost,
@@ -513,6 +514,14 @@ describe('running commands', () => {
 });
 
 describe('the image', () => {
+  test('is built for the x86_64 host, whatever the machine building it', () => {
+    const command = buildCommand(TAG);
+    assert.deepEqual(command.slice(0, 2), ['docker', 'build']);
+    assert.equal(command[command.indexOf('--platform') + 1], 'linux/amd64');
+    assert.equal(command[command.indexOf('--tag') + 1], `beer-die-league-site:${TAG}`);
+    assert.equal(command.at(-1), '-');
+  });
+
   test('defaults its site address to site.config.ts’s siteOrigin', async () => {
     const dockerfile = await readFile(join(root, 'Dockerfile'), 'utf8');
     const site = dockerfile.slice(dockerfile.search(/^FROM .* AS site$/m));
