@@ -73,7 +73,13 @@ point to it. A new `SPEC.md` at the root holds only work in flight (`docs/specs/
   private key. Read `.env.example` for variable *names* only.
 - Do not add a dependency without asking first. Justify it and check its transitive
   footprint.
-- Do not edit `.github/workflows/**` or `.claude/**` without an explicit request.
+- Do not edit `.claude/**` without an explicit request.
+- Draft GitHub Actions workflows in `docs/ci/`, never in `.github/workflows/`; the
+  maintainer reviews each draft and moves it into place. Pin every action to a full commit
+  SHA. The `protect-files` hook blocks writes to `.github/workflows/`, and the agent's
+  GitHub token has no Workflows permission, so GitHub rejects any push that changes a file
+  there. The token has no Actions write either: it can't run, re-run, or dispatch a
+  workflow. The same convention holds in all three beer-die-league repos.
 
 ## Gotchas
 
